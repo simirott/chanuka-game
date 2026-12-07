@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מסיבת חנוכה – משפחת רוטנברג</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE festive family night · IDEA a menorah lit stage · PICTURE dreidel / orchestra / menorah · COLOUR night blue, gold flame · TYPE Secular One + Heebo */
+:root{--bg:#0a1433;--bg2:#13235a;--card:#182b6b;--ink:#fdf6e3;--mut:#b8c2e6;--gold:#f5b301;--flame:#ff7a1a;--ok:#3ecf8e;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#24407f 0,var(--bg) 60%) fixed;color:var(--ink);font:17px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Secular One",Heebo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--card);padding:12px 18px;min-height:48px;cursor:pointer;transition:transform .1s,background .2s}
+button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.gold{background:var(--gold);color:#241500;font-weight:800}button.ghost{background:transparent;border:1px solid #3a4d8f}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:#0d1b48;border:1px solid #3a4d8f;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.hide{display:none!important}.mut{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#000c;padding:12px 20px;border-radius:14px;z-index:99;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* player */
+#pl{max-width:560px;margin:auto;padding:18px 16px 60px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:#0006;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.pcard{background:#0d1b48cc;border:1px solid #2c3f80;border-radius:22px;padding:20px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{display:flex;gap:14px;align-items:center;text-align:start;font-size:20px;padding:16px;min-height:64px}
+.opt b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0005;flex:none;font-family:"Secular One"}
+.opt.sel{background:var(--gold);color:#241500}.opt.right{background:var(--ok);color:#022}.opt.wrong{opacity:.5}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.stars button{font-size:30px;padding:10px 0;min-height:70px}.stars button.sel{background:var(--gold);color:#241500}
+.cnd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.cnd button{min-height:90px;font-size:26px;font-family:"Secular One";background:linear-gradient(#24407f,#13235a)}
+.cnd button.lit{background:linear-gradient(var(--gold),var(--flame));color:#241500}
+.teams{display:grid;gap:10px;margin:14px 0}
+.teams button{display:flex;align-items:center;gap:12px;font-size:19px;text-align:start}
+.teams button.sel{outline:3px solid var(--gold)}
+.fb{min-height:28px;margin-top:14px;font-weight:600;color:var(--gold)}
+</style>
+<main id="pl" class="hide"></main>
+
+<style>
+/* host */
+#ho{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto auto}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px}
+.hbar h1{font-size:clamp(24px,3vw,40px);color:var(--gold)}
+.stage{padding:10px 28px 18px;display:grid;place-items:center;text-align:center}
+.score{display:flex;gap:12px;padding:10px 28px;flex-wrap:wrap;justify-content:center}
+.sc{display:flex;align-items:center;gap:12px;background:#0d1b48cc;border-radius:16px;padding:8px 18px;font-size:clamp(18px,2vw,26px)}
+.sc b{font-family:"Secular One";font-size:1.3em;color:var(--gold)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px 16px;background:#050b22e6;border-top:1px solid #23347a;justify-content:center}
+.ctl button{min-height:44px;padding:8px 14px;font-size:15px}
+.ctl .sep{width:1px;background:#33468a;margin:0 4px}
+.big{font-size:clamp(34px,5vw,72px)}.mid{font-size:clamp(22px,2.6vw,38px)}
+.lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;width:min(1300px,100%)}
+.qr{background:#fff;padding:16px;border-radius:20px;width:max-content}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px;text-align:start}
+.tcard{background:#0d1b48cc;border-radius:18px;padding:14px;border-top:6px solid}
+.tcard ul{margin:8px 0 0;padding:0;list-style:none;columns:2;font-size:17px}
+.qbox{width:min(1300px,100%)}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:26px}
+.qo{display:flex;align-items:center;gap:18px;background:#0d1b48cc;border-radius:20px;padding:18px 22px;font-size:clamp(22px,2.6vw,36px);text-align:start;position:relative;overflow:hidden}
+.qo b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#241500;font-family:"Secular One";flex:none}
+.qo .bar{position:absolute;inset-block:0;inset-inline-start:0;background:#ffffff1c;transition:width .8s}
+.qo.right{background:#15603f}.qo.right .bar{background:#3ecf8e44}.qo span{position:relative}
+.meta{margin-top:18px;font-size:clamp(18px,1.8vw,24px);color:var(--mut)}
+.award{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.award div{padding:8px 16px;border-radius:14px;background:#0008;font-size:22px}
+/* dreidel */
+.dr{width:220px;height:280px;margin:0 auto 10px;perspective:700px}
+.dr .bd{width:100%;height:100%;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.2,.9,.2,1)}
+.dr svg{width:100%;height:100%;filter:drop-shadow(0 18px 20px #0008)}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:18px;color:var(--mut)}
+.legend span b{color:var(--gold);font-family:"Secular One";font-size:24px;margin-inline-end:6px}
+/* orchestra */
+.orch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:min(1100px,100%);margin-top:24px}
+.ins{border-radius:22px;padding:22px 10px;background:#0d1b48cc;border:3px solid #2c3f80;transition:transform .08s,background .08s,opacity .3s}
+.ins svg{width:72px;height:72px}.ins.off{opacity:.25}.ins.hit{transform:scale(1.07);background:#3a2d00;border-color:var(--gold)}
+/* menorah */
+.men{width:min(1000px,100%)}.men svg{width:100%;height:auto}
+.flame{transition:opacity .2s;transform-origin:center bottom}.flash{animation:fl .5s}
+@keyframes fl{0%{transform:scale(1.8)}100%{transform:scale(1)}}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:50;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:800px){.lobby{grid-template-columns:1fr}.orch{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main id="ho" class="hide">
+  <header class="hbar"><h1 id="hTitle">מסיבת חנוכה</h1><div class="row"><span id="hInfo" class="mut"></span><button class="ghost" id="sndBtn">🔊 הפעלת צלילים</button><button class="ghost" id="setBtn">⚙ הגדרות</button></div></header>
+  <section class="stage" id="stage"></section>
+  <section class="score" id="score"></section>
+  <nav class="ctl" id="ctl"></nav>
+</main>
+
+<style>
+/* gate + settings */
+.gate{max-width:420px;margin:12vh auto;padding:24px;text-align:center}
+dialog{background:#0d1b48;color:var(--ink);border:1px solid #3a4d8f;border-radius:22px;padding:0;width:min(860px,96vw);max-height:92vh}
+dialog::backdrop{background:#000a}
+.dh{position:sticky;top:0;background:#0d1b48;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #2c3f80;z-index:2}
+.db{padding:6px 20px 24px}
+.db section{border-bottom:1px solid #24357a;padding:16px 0}.db h3{font-size:22px;color:var(--gold);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.li{display:flex;gap:8px;align-items:center;padding:6px 0;flex-wrap:wrap}.li>*{flex:1 1 140px}.li button{flex:0 0 auto}
+input[type=color]{width:56px;flex:0 0 56px;padding:2px}
+code{background:#0006;padding:4px 8px;border-radius:8px;overflow-wrap:anywhere;direction:ltr;display:inline-block}
+</style>
+<div id="gate" class="gate hide">
+  <h1 class="big" style="color:var(--gold)">מסך המנחה</h1>
+  <p class="mut">הקלידו את קוד המנחה (6 ספרות)</p>
+  <form id="gateF"><input id="gateK" inputmode="numeric" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:6px"><button class="gold" style="width:100%;margin-top:12px">כניסה</button></form>
+</div>
+<dialog id="dlg"><div class="dh"><h2>הגדרות המסיבה</h2><button class="ghost" id="dlgX">סגירה</button></div><div class="db" id="dlgB"></div></dialog>
+<dialog id="cfm" style="width:min(420px,92vw)"><div class="db" style="padding:24px"><p id="cfmT" class="mid"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="cfmN">ביטול</button><button class="gold" id="cfmY">כן, בטוח</button></div></div></dialog>
+<audio id="song" preload="auto"></audio>
+<style>
+.adw{max-width:1200px;margin:auto;padding:20px 16px 60px}.adw h3{font-size:22px;color:var(--gold);margin-bottom:10px}
+.scroll{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;min-width:820px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid #24357a;text-align:start;vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600;font-size:14px}.tbl button{min-height:38px;padding:6px 10px;font-size:14px}
+</style>
+<main id="ad" class="hide"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const SB_URL='https://igijdkkgkyqereujijrt.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnaWpka2tna3lxZXJldWppanJ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTAxMzQsImV4cCI6MjExMjE2NjEzNH0.zIYJFvecohCmh2UxU6YoAsKgQ7Nq7nO8xPzUN_x5_Pc';
+const YEMOT_URL=SB_URL+'/functions/v1/yemot';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let toastT;function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2600)}
+const QS=new URLSearchParams(location.search);
+const IS_ADMIN=location.hash==='#admin';
+const IS_HOST=!IS_ADMIN&&(location.hash==='#host'||QS.has('host'));
+let CODE=(QS.get('g')||'').replace(/\D/g,'');
+const usable=p=>p&&p.active&&!p.archived&&(!p.expires_at||new Date(p.expires_at)>new Date());
+const joinUrl=code=>location.origin+location.pathname+'?g='+code;
+const INS=['תופים','פעמונים','חצוצרה','נבל'];
+const LETTERS={'נ':'נגנו בזמזום','ג':'גם אתם שרים','ה':'הקשיבו ונחשו','ש':'שאלת שירים וחנוכה'};
+const FB={ok:'נקלט! אפשר לשנות עד שהזמן נגמר',updated:'התשובה עודכנה',closed:'הזמן לשאלה הזו הסתיים',no_round:'אין כרגע שאלה פתוחה',invalid:'בחירה לא תקינה',self:'בסבב הזה הקבוצה שלכם לא מדרגת',not_conductor:'כרגע מנצח מישהו אחר',conductor_ok:'עודכן',conductor_play:'מנגנים!',wait:'התזמורת מנגנת, עוד רגע הדירוג',tap:'',unknown:'השחקן לא נמצא, הצטרפו מחדש'};
+
+const S={pid:null,info:null,notFound:false,party:null,teams:[],players:[],round:null,ver:-1};
+async function refresh(force){
+  if(IS_ADMIN)return;
+  if(!S.pid&&!CODE)return render();
+  try{
+    const q=sb.from('parties').select('*');
+    const {data:p,error}=await (S.pid?q.eq('id',S.pid):q.eq('code',CODE)).maybeSingle();
+    if(error)throw error;
+    if(!p){S.notFound=true;S.party=null;return render()}
+    S.notFound=false;S.pid=p.id;
+    if(!force&&p.version===S.ver)return;
+    const [t,pl,r]=await Promise.all([
+      sb.from('teams').select('*').eq('party_id',p.id).order('sort').order('id'),
+      sb.from('players').select('id,name,team_id,kind,score,conducted,active').eq('party_id',p.id).order('created_at'),
+      p.round_id?sb.from('rounds').select('*').eq('id',p.round_id).maybeSingle():Promise.resolve({data:null})]);
+    S.party=p;S.ver=p.version;S.teams=t.data||[];S.players=pl.data||[];S.round=r.data||null;
+    render();
+  }catch(e){console.error(e)}
+}
+const team=id=>S.teams.find(t=>t.id===id);
+const activeCount=()=>S.players.filter(p=>p.active).length;
+async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){toast('שגיאה: '+error.message);throw error}return data}
+function render(){IS_ADMIN?0:IS_HOST?renderHost():renderPlayer()}
+
+/* ============ PLAYER ============ */
+const meKey=()=>'hp_me_'+CODE;
+let me=ls.get(meKey()),myVote=null,lastFb='',lastRoundP=null,litLocal=new Set(),pickTeam=null;
+function renderPlayer(){
+  const el=$('pl');el.classList.remove('hide');
+  if(!CODE||S.notFound){
+    if($('cd'))return;
+    el.innerHTML=`<h1 class="big" style="color:var(--gold);text-align:center;margin:24px 0 6px">משחק החנוכה</h1>
+    <div class="pcard"><label for="cd">קוד המשחק (4 ספרות, מופיע על המסך הגדול)</label><input id="cd" inputmode="numeric" maxlength="4" style="text-align:center;font-size:30px;letter-spacing:8px">
+    <button class="gold" id="cdb" style="width:100%;margin-top:12px">המשך</button><div class="fb">${S.notFound?'הקוד לא נמצא, נסו שוב':''}</div></div>`;
+    $('cdb').onclick=()=>{const v=$('cd').value.replace(/\D/g,'');if(v.length!==4)return;CODE=v;try{history.replaceState(null,'','?g='+v)}catch(e){}me=ls.get(meKey());S.notFound=false;el.innerHTML='';refresh(true)};
+    return;
+  }
+  if(S.party&&!usable(S.party)){el.innerHTML=`<div class="pcard" style="text-align:center;margin-top:20vh"><p class="mid">המשחק הזה אינו פעיל כרגע</p></div>`;return}
+  if(me&&!S.players.find(p=>p.id===me.player_id)&&S.ver>=0){me=null;ls.del(meKey())}
+  if(!me){
+    const nm=$('jn')?.value||'';
+    el.innerHTML=`<h1 class="big" style="color:var(--gold);text-align:center;margin:20px 0 6px">${esc(S.party?.title||'מסיבת חנוכה')}</h1>
+    <p class="mut" style="text-align:center">כתבו את השם שלכם ובחרו קבוצה</p>
+    <div class="pcard"><label for="jn">השם שלי</label><input id="jn" maxlength="30" autocomplete="off" value="${esc(nm)}">
+    <div class="teams">${S.teams.length?S.teams.map(t=>`<button data-t="${t.id}" class="${pickTeam===t.id?'sel':''}"><span class="dot" style="background:${esc(t.color)}"></span>${esc(t.name)}</button>`).join(''):'<p class="mut">המנחה עוד לא הגדיר קבוצות. רגע…</p>'}</div>
+    <button class="gold" id="jb" style="width:100%">הצטרפות למשחק</button><div class="fb" id="fb"></div></div>`;
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pickTeam=+b.dataset.t;renderPlayer()});
+    $('jb').onclick=async()=>{const n=$('jn').value.trim();if(!n)return $('fb').textContent='צריך לכתוב שם';if(!pickTeam)return $('fb').textContent='צריך לבחור קבוצה';
+      try{me=await rpc('join_web',{p_code:CODE,p_name:n,p_team:pickTeam});ls.set(meKey(),me);refresh(true)}catch(e){}};
+    return;
+  }
+  const pl=S.players.find(p=>p.id===me.player_id)||{name:'',team_id:null};const t=team(pl.team_id)||{};
+  const r=S.round;if((r?.id||null)!==lastRoundP){lastRoundP=r?.id||null;myVote=null;lastFb='';litLocal=new Set();if(r)loadVote()}
+  let body='';
+  if(!r)body=`<div class="pcard" style="text-align:center"><p class="mid">מחכים לשאלה הבאה…</p><p class="mut">הסתכלו על המסך הגדול</p></div>`;
+  else{
+    const d=r.data||{};
+    body=`<div class="pcard"><h2 class="mid" style="color:var(--gold)">${esc(d.title||'')}</h2><p>${esc(d.text||'')}</p>`;
+    if(r.kind==='finale'){
+      body+=`<div class="cnd">${[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" class="${litLocal.has(n)?'lit':''}">${n}</button>`).join('')}</div>`;
+    }else if(r.kind==='conductor'&&d.stage!=='rating'){
+      if(d.conductor_id===me.player_id&&d.stage!=='playing'){
+        body+=`<div class="opts">${INS.map((n,i)=>`<button class="opt ${d.instruments?.[i]?'sel':''}" data-v="${i+1}"><b>${i+1}</b>${n} – ${d.instruments?.[i]?'מנגן':'שקט'}</button>`).join('')}</div>
+        <div class="row" style="margin-top:12px"><button data-v="7" style="flex:1">🐢 לאט יותר</button><button data-v="8" style="flex:1">🐇 מהר יותר</button></div>
+        <p class="mut">קצב: ${['','איטי','בינוני','מהיר'][d.tempo||2]}</p><button class="gold" data-v="9" style="width:100%;font-size:24px;min-height:64px">🎺 נגנו!</button>`;
+      }else body+=`<p class="mid" style="text-align:center">${d.stage==='playing'?'התזמורת מנגנת! 🎶':esc(d.conductor_name)+' מכין/ה את התזמורת…'}</p>`;
+    }else if(r.kind==='rating'||r.kind==='conductor'){
+      const blocked=(r.kind==='rating'&&pl.team_id===d.performer_team)||(r.kind==='conductor'&&(pl.team_id===d.conductor_team||me.player_id===d.conductor_id));
+      if(r.status==='revealed')body+=`<p class="mid" style="text-align:center">ממוצע: ${esc(d.avg)} ★ · ${esc(d.points)} נקודות ל${esc((d.awards?.[0]||{}).name||'')}</p>`;
+      else if(blocked)body+=`<p class="mid" style="text-align:center">זה התור שלכם! תנו בראש 🎤</p>`;
+      else body+=`<p class="mut">דרגו מ-1 עד 5</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-v="${n}" class="${myVote===n?'sel':''}" ${r.status!=='open'?'disabled':''}>${'★'.repeat(1)}${n}</button>`).join('')}</div>`;
+    }else{
+      const opts=d.options||[];
+      body+=`<div class="opts">${opts.map((o,i)=>{let c='';if(r.status==='revealed')c=d.correct===i+1?'right':(myVote===i+1?'wrong':'');else if(myVote===i+1)c='sel';
+        return `<button class="opt ${c}" data-v="${i+1}" ${r.status!=='open'?'disabled':''}><b>${i+1}</b>${esc(o)}</button>`}).join('')}</div>`;
+      if(r.status==='revealed')body+=`<p class="mid" style="text-align:center;margin-top:14px">${myVote===d.correct?'צדקתם! 🎉':myVote?'לא הפעם…':'לא עניתם'}</p>`;
+    }
+    body+=`<div class="fb" id="fb">${esc(lastFb)}</div></div>`;
+  }
+  el.innerHTML=`<div class="ph"><span class="chip"><span class="dot" style="background:${esc(t.color||'#888')}"></span>${esc(pl.name)} · ${esc(t.name||'')}</span><span class="chip">⭐ ${esc(t.score??0)}</span></div>${body}
+  <p style="text-align:center;margin-top:30px"><button class="ghost" id="swap" style="min-height:40px;font-size:14px">החלפת שחקן</button></p>`;
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>send(+b.dataset.v));
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;note(n);litLocal.add(n);b.classList.add('lit');send(n,true)});
+  $('swap').onclick=()=>{ls.del(meKey());me=null;renderPlayer()};
+}
+async function loadVote(){try{myVote=await rpc('web_my_vote',{p_player:me.player_id,p_token:me.token});renderPlayer()}catch(e){}}
+async function send(v,quiet){
+  try{const res=await rpc('web_input',{p_player:me.player_id,p_token:me.token,p_value:v});
+    if(res==='unknown'){ls.del(meKey());me=null}
+    if(['ok','updated'].includes(res))myVote=v;
+    if(!quiet){lastFb=FB[res]??'';if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
+    refresh(true)}catch(e){}
+}
+
+/* ============ AUDIO ============ */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(t,m,dur,type,vol,dest){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(dest||c.destination);o.start(t);o.stop(t+dur+0.05)}
+function noise(t,dur,vol,freq){const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;const g=c.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(c.destination);s.start(t)}
+function kick(t){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+0.2);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+0.35)}
+const PENTA=[62,65,67,69,72,74,77,79,81];
+function note(n){const c=ac();if(!c)return;const t=c.currentTime;tone(t,PENTA[(n-1)%9],1.2,'triangle',0.35);tone(t,PENTA[(n-1)%9]+12,0.8,'sine',0.12)}
+/* original loop in D minor, 8 bars x 8 eighths */
+const CH=[[50,53,57],[46,50,53],[48,52,55],[45,49,52],[50,53,57],[43,46,50],[45,49,52],[50,53,57]];
+const LEAD=[62,0,65,0,69,67,65,0, 70,0,69,0,67,65,62,0, 64,0,67,0,72,70,69,0, 69,0,68,0,64,0,61,0, 62,0,65,0,69,0,74,0, 70,69,67,0,65,0,62,0, 64,65,67,0,69,0,61,0, 62,0,0,0,0,0,0,0];
+let playTimers=[];
+function playOrch(inst,tempo,secs,onHit){
+  const c=ac();if(!c){toast('לחצו קודם על "הפעלת צלילים"');return}
+  playTimers.forEach(clearTimeout);playTimers=[];
+  const bpm=[0,80,110,140][tempo||2],step=60/bpm/2,t0=c.currentTime+0.15,n=Math.floor(secs/step);
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.connect(c.destination);
+  for(let i=0;i<n;i++){const t=t0+i*step,s=i%64,bar=Math.floor(s/8),b=s%8,ch=CH[bar],hits=[];
+    if(inst[0]){if(b===0||b===4){kick(t);hits.push(0)}if(b===2||b===6){noise(t,0.15,0.5,1800);hits.push(0)}if(b%2)noise(t,0.05,0.15,7000)}
+    if(inst[1]&&(b===0||b===3||b===6)){tone(t,ch[(b/3)%3|0]+24,1.4,'sine',0.18);tone(t,ch[(b/3)%3|0]+36,0.6,'sine',0.05);hits.push(1)}
+    if(inst[2]&&LEAD[s]){tone(t,LEAD[s],step*1.8,'sawtooth',0.16,lp);hits.push(2)}
+    if(inst[3]){const arp=[ch[0],ch[1],ch[2],ch[0]+12,ch[2],ch[1],ch[0]+12,ch[1]];tone(t,arp[b]+12,0.6,'triangle',0.2);if(b%2===0)hits.push(3)}
+    if(hits.length&&onHit)playTimers.push(setTimeout(()=>onHit(hits),(t-c.currentTime)*1000));
+  }
+}
+function playSong(d){const a=$('song');if(!d?.song_url)return;a.src=d.song_url;a.currentTime=0;
+  const go=()=>{a.currentTime=d.start_sec||0;a.play().catch(()=>toast('לחצו "נגן שוב"'));clearTimeout(a._t);a._t=setTimeout(()=>a.pause(),(d.clip_sec||15)*1000)};
+  if(a.readyState>=1)go();else a.onloadedmetadata=()=>{a.onloadedmetadata=null;go()}}
+function stopAudio(){playTimers.forEach(clearTimeout);playTimers=[];const a=$('song');a.pause();clearTimeout(a._t)}
+
+/* ============ HOST ============ */
+let KEY=ls.get('hp_key'),seenRound=null,seenPlay=null,spinning=false,lastTap=0,lit=new Set(),tapCount=0,ctlHidden=false,celebrated=false;
+const DREIDEL=l=>`<svg viewBox="0 0 200 260"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#ffd257"/><stop offset=".55" stop-color="#f5b301"/><stop offset="1" stop-color="#a86d00"/></linearGradient></defs>
+<rect x="88" y="4" width="24" height="46" rx="8" fill="#c98a00"/><path d="M30 50h140v110c0 30-40 70-70 96-30-26-70-66-70-96z" fill="url(#dg)"/><path d="M30 50h140v14H30z" fill="#fff3"/>
+<text x="100" y="140" text-anchor="middle" font-family="Secular One" font-size="96" fill="#241500">${esc(l||'?')}</text></svg>`;
+const ICONS=[
+'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="22" rx="24" ry="9" fill="#f5b301"/><path d="M8 22v22c0 5 11 9 24 9s24-4 24-9V22" fill="#c0392b"/><path d="M14 8l14 14M50 8L36 22" stroke="#fdf6e3" stroke-width="4" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M32 6c-10 0-16 8-16 20v12l-6 8h44l-6-8V26c0-12-6-20-16-20z" fill="#f5b301"/><circle cx="32" cy="52" r="6" fill="#fdf6e3"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M6 28h30l18-14v36L36 36H6z" fill="#f5b301"/><rect x="14" y="36" width="8" height="12" rx="2" fill="#fdf6e3"/></svg>',
+'<svg viewBox="0 0 64 64"><path d="M14 58V10c22 4 36 20 40 48z" fill="none" stroke="#f5b301" stroke-width="5"/><path d="M20 18v38M28 22v34M36 30v26M44 40v16" stroke="#fdf6e3" stroke-width="2"/></svg>'];
+const orchHtml=(inst)=>`<div class="orch">${INS.map((n,i)=>`<div class="ins ${inst?.[i]?'':'off'}" id="ins${i}">${ICONS[i]}<div class="mid">${n}</div></div>`).join('')}</div>`;
+const hitIns=h=>h.forEach(i=>{const e=$('ins'+i);if(e){e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),120)}});
+function menorah(){let s='<svg viewBox="0 0 900 420"><defs><radialGradient id="fg"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffb000"/><stop offset="1" stop-color="#ff5a00"/></radialGradient></defs>';
+  s+='<path d="M450 300v80M330 400h240" stroke="#f5b301" stroke-width="18" stroke-linecap="round"/>';
+  const xs=[90,170,250,330,570,650,730,810];
+  xs.forEach((x,i)=>{s+=`<path d="M${x} 230 Q${x} 300 450 300" fill="none" stroke="#f5b301" stroke-width="12"/><rect x="${x-14}" y="150" width="28" height="80" rx="6" fill="#e8e3ff"/>
+    <g class="flame" id="fl${8-i}" style="opacity:${lit.has(8-i)?1:.08}"><ellipse cx="${x}" cy="125" rx="16" ry="28" fill="url(#fg)"/></g><text x="${x}" y="268" text-anchor="middle" fill="#b8c2e6" font-size="22">${8-i}</text>`});
+  s+='<rect x="436" y="110" width="28" height="190" rx="6" fill="#e8e3ff"/><ellipse cx="450" cy="85" rx="18" ry="30" fill="url(#fg)"/></svg>';return s}
+function confetti(){for(let i=0;i<80;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=['#f5b301','#ff7a1a','#3ecf8e','#5aa0ff','#fff'][i%5];c.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
+
+function renderHost(){
+  if(!KEY||!S.pid){$('gate').classList.remove('hide');return}
+  $('ho').classList.remove('hide');
+  const p=S.party||{},r=S.round,d=r?.data||{};
+  if(S.party&&!usable(S.party)){$('stage').innerHTML='<p class="big">המשחק אינו פעיל או שפג תוקפו</p><p class="mid">פנו למנהל המערכת</p>';$('ctl').innerHTML='';return}
+  $('hTitle').textContent=p.title||'מסיבת חנוכה';
+  $('hInfo').textContent=`${S.players.length} משתתפים · ${S.players.filter(x=>x.kind==='phone'&&x.active).length} בטלפון`;
+  $('score').innerHTML=[...S.teams].sort((a,b)=>b.score-a.score).map(t=>`<div class="sc"><span class="dot" style="background:${esc(t.color)};width:18px;height:18px"></span>${esc(t.name)} <b>${t.score}</b></div>`).join('');
+  const newRound=(r?.id||null)!==seenRound;
+  if(newRound){seenRound=r?.id||null;stopAudio();if(r&&r.kind!=='finale'){lit=new Set();celebrated=false}}
+  let h='';const st=$('stage');
+  if(!r&&(p.game==='lobby'||!p.game)){
+    const url=joinUrl(p.code),ph=S.info?.phone_number;
+    h=`<div class="lobby"><div><div class="qr" id="qr"></div><p class="mid" style="margin:12px 0 0;direction:ltr">${esc(url.replace(/^https?:\/\//,''))}</p></div>
+    <div style="text-align:start"><h2 class="big" style="color:var(--gold)">ברוכים הבאים!</h2><p class="mid">סרקו את הקוד בטלפון והצטרפו לקבוצה</p>
+    <p class="mid">קוד המשחק: <b class="big" style="color:var(--gold);letter-spacing:6px">${esc(p.code)}</b></p>
+    ${ph?`<p class="mid">📞 בלי סמארטפון? חייגו ל-<b style="color:var(--gold);direction:ltr;display:inline-block">${esc(ph)}</b> והקישו את קוד המשחק</p>`:''}
+    <div class="tgrid">${S.teams.map(t=>`<div class="tcard" style="border-color:${esc(t.color)}"><h3>${esc(t.name)}</h3><ul>${S.players.filter(x=>x.team_id===t.id).map(x=>`<li>${x.kind==='phone'?'📞 ':''}${esc(x.name)}</li>`).join('')}</ul></div>`).join('')||'<p class="mut">פתחו את ⚙ הגדרות והוסיפו קבוצות</p>'}</div></div></div>`;
+    st.innerHTML=h;try{if(window.QRCode)new QRCode($('qr'),{text:url,width:260,height:260})}catch(e){}
+  }else if(!r){
+    if(p.game==='dreidel')h=`<div class="dr"><div class="bd">${DREIDEL('נ')}</div></div><h2 class="big">הסביבון המוזיקלי</h2><p class="mid">תור הקבוצה: <b style="color:var(--gold)">${esc(([...S.teams].sort((a,b)=>a.sort-b.sort||a.id-b.id)[(p.turn_team||0)%Math.max(1,S.teams.length)]||{}).name||'')}</b></p><div class="legend">${Object.entries(LETTERS).map(([k,v])=>`<span><b>${k}</b>${v}</span>`).join('')}</div>`;
+    else if(p.game==='choir')h=`<h2 class="big">מקהלת המכבים 🎺</h2><p class="mid">"מי נעלם מהתזמורת?" או "מנצח חדש" – כל אחד מקבל תור לנצח</p>${orchHtml([1,1,1,1])}`;
+    else h=`<h2 class="big">חנוכיית הצלילים</h2><div class="men">${menorah()}</div>`;
+    st.innerHTML=h;
+  }else{
+    const pending=r.status==='open'?`<p class="meta">ענו: <b style="color:var(--gold)">${r.answered}</b> מתוך ${activeCount()} · אין בונוס על מהירות, אפשר לשנות תשובה עד שסוגרים</p>`:'';
+    let head='';
+    if(d.letter)head=`<div class="dr"><div class="bd" id="bd">${DREIDEL(d.letter)}</div></div>`;
+    if(r.kind==='finale'){
+      h=`<h2 class="big" style="color:var(--gold)">חנוכיית הצלילים</h2><p class="mid">${esc(d.text)}</p><div class="men" id="men">${menorah()}</div><p class="meta">הדלקות: <b id="tc">${tapCount}</b></p>`;
+    }else if(r.kind==='choice'||r.kind==='missing'){
+      const tot=Object.values(d.stats||{}).reduce((a,b)=>a+b,0)||1;
+      h=`${head}<div class="qbox"><h2 class="mid" style="color:var(--gold)">${esc(d.title)}</h2><p class="big">${esc(d.text)}</p>
+      ${r.kind==='missing'?orchHtml(d.instruments):''}${d.source==='song'?'<p class="mid">🎵 מתנגן קטע משיר…</p>':''}
+      <div class="qopts">${(d.options||[]).map((o,i)=>{const n=(d.stats||{})[i+1]||0;return `<div class="qo ${r.status==='revealed'&&d.correct===i+1?'right':''}">${r.status==='revealed'?`<div class="bar" style="width:${n/tot*100}%"></div>`:''}<b>${i+1}</b><span>${esc(o)}${r.status==='revealed'?` · ${n}`:''}</span></div>`}).join('')}</div>
+      ${pending}${r.status==='closed'?'<p class="meta">התשובות נסגרו</p>':''}${awards(d)}</div>`;
+    }else if(r.kind==='rating'){
+      h=`${head}<div class="qbox"><h2 class="mid" style="color:var(--gold)">${esc(d.title)}</h2><p class="big" style="color:${esc(d.performer_color)}">קבוצת ${esc(d.performer_name)}</p><p class="mid">${esc(d.text)}</p>
+      ${r.status==='revealed'?`<p class="big">${'★'.repeat(Math.round(d.avg||0))}${'☆'.repeat(5-Math.round(d.avg||0))} ${esc(d.avg)}</p>`:''}${pending}${awards(d)}</div>`;
+    }else if(r.kind==='conductor'){
+      const ct=team(d.conductor_team)||{};
+      h=`<div class="qbox"><h2 class="mid" style="color:var(--gold)">המנצח/ת של התזמורת</h2><p class="big" style="color:${esc(ct.color||'#fff')}">${d.conductor_kind==='phone'?'📞 ':''}${esc(d.conductor_name)}</p>
+      <p class="mid">${d.stage==='rating'?'דרגו את הביצוע מ-1 עד 5':d.stage==='playing'?'מנגנים!':'מקשים 1–4 כלים · 7 לאט · 8 מהר · 9 מנגנים'} · קצב: ${['','איטי','בינוני','מהיר'][d.tempo||2]}</p>
+      ${orchHtml(d.instruments)}${d.stage==='rating'?pending:''}${r.status==='revealed'?`<p class="big">${esc(d.avg)} ★</p>`:''}${awards(d)}</div>`;
+    }
+    st.innerHTML=h;
+    if(newRound&&d.letter){spinning=true;const bd=$('bd');if(bd){bd.style.transition='none';bd.style.transform='rotateY(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>{bd.style.transition='';bd.style.transform='rotateY(1440deg)'}))}setTimeout(()=>{spinning=false;if(d.source==='song')playSong(d)},2700)}
+    else if(newRound&&d.source==='song')playSong(d);
+  }
+  // orchestra sync
+  if(r&&d.play_at&&(r.kind==='missing'||(r.kind==='conductor'&&d.stage==='playing'))){
+    const k=r.id+':'+d.play_at;if(k!==seenPlay){seenPlay=k;if(Date.now()/1000-d.play_at<30)playOrch(d.instruments,d.tempo,12,hitIns)}
+  }
+  if(r?.kind==='finale'&&newRound){lastTap=0;tapCount=0;lit=new Set()}
+  renderCtl();
+}
+const awards=d=>d.awards?.length?`<div class="award">${d.awards.map(a=>`<div style="border:2px solid ${esc(a.color)}">${esc(a.name)} +${a.points}</div>`).join('')}</div>`:'';
+
+function ctlButtons(){
+  const p=S.party||{},r=S.round,d=r?.data||{},B=[];
+  const add=(t,fn,cls)=>B.push([t,fn,cls]);
+  if(!r){
+    if(p.game==='dreidel'){add('🎲 סובבו סביבון',()=>act('spin'),'gold');add('שאלת בונוס',()=>act('trivia'))}
+    if(p.game==='choir'){add('🎺 מי נעלם מהתזמורת',()=>act('choir_missing'),'gold');add('🎼 מנצח חדש',()=>act('choir_conductor'),'gold');add('שאלת בונוס',()=>act('trivia'))}
+    if(p.game==='finale')add('🕎 הדליקו את החנוכייה',()=>act('finale'),'gold');
+  }else{
+    if(r.kind==='conductor'&&d.stage!=='rating'){add('▶ נגנו עכשיו',()=>act('conductor_set',{stage:'playing'}));add('⭐ פתחו דירוג',()=>act('conductor_set',{stage:'rating'}),'gold')}
+    if(r.kind==='missing'||(r.kind==='conductor'&&d.stage==='playing'))add('🔁 נגן שוב',()=>act('replay'));
+    if(d.source==='song')add('🔁 נגן שוב',()=>playSong(d));
+    if(r.kind!=='finale'&&r.status==='open'&&!(r.kind==='conductor'&&d.stage!=='rating'))add('⏹ סגרו תשובות',()=>act('close'));
+    if(r.kind!=='finale'&&r.status!=='revealed'&&!(r.kind==='conductor'&&d.stage!=='rating'))add('✨ חשפו',()=>act('reveal'),'gold');
+    add('⏭ הבא',()=>act('next'),r.status==='revealed'||r.kind==='finale'?'gold':'');
+  }
+  return B;
+}
+function renderCtl(){
+  const g=S.party?.game,B=ctlButtons();
+  const games=[['lobby','לובי'],['dreidel','סביבון מוזיקלי'],['choir','מקהלת המכבים'],['finale','חנוכיית הסיום']];
+  $('ctl').innerHTML=games.map(([k,n])=>`<button class="${g===k?'gold':'ghost'}" data-g="${k}">${n}</button>`).join('')+'<span class="sep"></span>'+B.map((b,i)=>`<button class="${b[2]||''}" data-b="${i}">${b[0]}</button>`).join('')+'<span class="mut" style="align-self:center;font-size:13px">רווח = הצעד הבא · H = הסתרה</span>';
+  $('ctl').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>act('set_game',{game:b.dataset.g}));
+  $('ctl').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>B[+b.dataset.b][1]());
+  $('ctl').classList.toggle('hide',ctlHidden);
+}
+async function act(a,p){ac();try{await rpc('host_action',{p_key:KEY,p_action:a,p:p||{}});refresh(true)}catch(e){}}
+
+/* taps (finale) */
+async function pollTaps(){
+  if(!IS_HOST||S.round?.kind!=='finale')return;
+  const {data}=await sb.from('taps').select('id,note,created_at').eq('party_id',S.pid).gt('id',lastTap).order('id').limit(100);
+  if(!data?.length)return;
+  const fresh=lastTap>0;lastTap=data[data.length-1].id;
+  data.forEach(t=>{if(t.note<1||t.note>8)return;tapCount++;lit.add(t.note);
+    if(fresh||Date.now()-new Date(t.created_at)<4000){note(t.note);const f=$('fl'+t.note);if(f){f.style.opacity=1;f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}}});
+  const tc=$('tc');if(tc)tc.textContent=tapCount;
+  if(!$('fl1')||fresh===false){const m=$('men');if(m)m.innerHTML=menorah()}
+  if(lit.size===8&&!celebrated){celebrated=true;confetti();const c=ac();if(c)[62,66,69,74,78,81].forEach((m,i)=>tone(c.currentTime+i*.12,m,1.5,'triangle',.25))}
+}
+
+/* settings */
+function confirmBox(msg){return new Promise(res=>{$('cfmT').textContent=msg;const d=$('cfm');d.showModal();$('cfmY').onclick=()=>{d.close();res(true)};$('cfmN').onclick=()=>{d.close();res(false)}})}
+async function openSettings(){
+  const p=S.party||{};let trivia=[],songs=[];
+  try{trivia=await rpc('host_action',{p_key:KEY,p_action:'list_trivia',p:{}})}catch(e){}
+  songs=(await sb.from('songs').select('*').eq('party_id',S.pid).order('id')).data||[];
+  $('dlgB').innerHTML=`
+  <section><h3>כללי</h3><p>קוד המשחק: <b style="color:var(--gold)">${esc(p.code)}</b> · קישור לשחקנים: <code>${esc(joinUrl(p.code))}</code>${p.expires_at?` · בתוקף עד ${esc(new Date(p.expires_at).toLocaleString('he-IL'))}`:''}</p>
+  <div class="grid2"><label>שם המסיבה<input id="sT" value="${esc(p.title)}"></label><label>אישור הקשה בטלפון<select id="sA"><option value="tts" ${p.audio_mode!=='beep'?'selected':''}>הקראה ("נקלט")</option><option value="beep" ${p.audio_mode==='beep'?'selected':''}>ביפ קצר</option></select></label></div>
+  <button class="gold" id="sSave" style="margin-top:8px">שמירה</button></section>
+  <section><h3>קבוצות</h3><div id="tList">${S.teams.map(t=>tRow(t)).join('')}</div><div class="row"><button class="ghost" id="tAdd">+ קבוצה</button><button class="gold" id="tSave">שמירת קבוצות</button></div></section>
+  <section><h3>משתתפים (${S.players.length})</h3>${S.players.map(x=>`<div class="li" data-p="${x.id}"><input value="${esc(x.name)}" class="pN"><select class="pT">${S.teams.map(t=>`<option value="${t.id}" ${t.id===x.team_id?'selected':''}>${esc(t.name)}</option>`).join('')}</select><span class="mut" style="flex:0 0 auto">${x.kind==='phone'?'📞':'📱'} ${x.active?'':'(מנותק)'}</span><button class="ghost pS">שמירה</button><button class="ghost pD">הסרה</button></div>`).join('')||'<p class="mut">עוד אין משתתפים</p>'}</section>
+  <section><h3>שירים לסיבוב "ה – הקשיבו ונחשו"</h3><p class="mut">העלו קבצי שמע (mp3) של שירים שהמשפחה אוהבת. במשחק יתנגן קטע, וכולם ינחשו את שם השיר.</p>
+  <div class="grid2"><input id="uT" placeholder="שם השיר"><input id="uF" type="file" accept="audio/*"><label>מתחיל בשנייה<input id="uS" type="number" value="0" min="0"></label><label>אורך הקטע (שניות)<input id="uC" type="number" value="15" min="3"></label></div><button class="gold" id="uGo" style="margin-top:8px">העלאה</button>
+  ${songs.map(s=>`<div class="li" data-s="${s.id}"><input class="sN" value="${esc(s.title)}"><input class="sS" type="number" value="${s.start_sec}" title="התחלה"><input class="sC" type="number" value="${s.clip_sec}" title="אורך"><button class="ghost sP">▶</button><button class="ghost sU">שמירה</button><button class="ghost sD">מחיקה</button></div>`).join('')}</section>
+  <section><h3>שאלות טריוויה (${trivia.length})</h3><div class="grid2"><input id="qQ" placeholder="השאלה"><input id="qO1" placeholder="תשובה 1"><input id="qO2" placeholder="תשובה 2"><input id="qO3" placeholder="תשובה 3 (רשות)"><input id="qO4" placeholder="תשובה 4 (רשות)"><label>התשובה הנכונה<select id="qC"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div><button class="gold" id="qAdd" style="margin-top:8px">הוספת שאלה</button>
+  <details style="margin-top:10px"><summary>כל השאלות</summary>${(trivia||[]).map(q=>`<div class="li"><span>${q.custom?'⭐ ':''}${esc(q.question)} <span class="mut">(${esc(q.options[q.correct-1])})</span></span><button class="ghost qD" data-q="${q.id}">מחיקה</button></div>`).join('')}</details></section>
+  <section><h3>איפוס</h3><div class="row"><button class="ghost" id="rS">איפוס ניקוד (משאיר משתתפים)</button><button class="ghost" id="rA" style="color:var(--bad)">איפוס מלא (מוחק משתתפים)</button><button class="ghost" id="lo">יציאה ממסך המנחה</button></div></section>`;
+  const B=$('dlgB'),reopen=()=>setTimeout(openSettings,300);
+  $('sSave').onclick=()=>act('settings',{title:$('sT').value,audio_mode:$('sA').value}).then(()=>toast('נשמר'));
+  $('tAdd').onclick=()=>$('tList').insertAdjacentHTML('beforeend',tRow({id:'',name:'',color:['#f5b301','#3b82f6','#ef4444','#22c55e','#a855f7','#ec4899'][$('tList').children.length%6]}));
+  B.addEventListener('click',e=>{if(e.target.classList.contains('tD'))e.target.closest('.li').remove()});
+  $('tSave').onclick=async()=>{const teams=[...$('tList').children].map(r=>({id:r.dataset.id,name:r.querySelector('.tN').value.trim(),color:r.querySelector('.tC').value})).filter(t=>t.name);
+    if(!teams.length)return toast('צריך לפחות קבוצה אחת');await act('set_teams',{teams});toast('הקבוצות נשמרו');reopen()};
+  B.querySelectorAll('[data-p]').forEach(r=>{const id=r.dataset.p;
+    r.querySelector('.pS').onclick=async()=>{await act('rename_player',{player_id:id,name:r.querySelector('.pN').value});await act('move_player',{player_id:id,team_id:+r.querySelector('.pT').value});toast('נשמר')};
+    r.querySelector('.pD').onclick=async()=>{if(await confirmBox('להסיר את המשתתף?')){await act('remove_player',{player_id:id});reopen()}}});
+  $('uGo').onclick=async()=>{const f=$('uF').files[0],t=$('uT').value.trim();if(!f||!t)return toast('צריך שם שיר וקובץ');
+    $('uGo').disabled=true;$('uGo').textContent='מעלה…';const fd=new FormData();fd.append('key',KEY);fd.append('title',t);fd.append('start_sec',$('uS').value);fd.append('clip_sec',$('uC').value);fd.append('file',f);
+    try{const res=await fetch(SB_URL+'/functions/v1/upload-song',{method:'POST',body:fd,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});const j=await res.json();if(j.error)throw new Error(j.error);toast('השיר הועלה');reopen()}catch(e){toast('ההעלאה נכשלה: '+e.message);$('uGo').disabled=false;$('uGo').textContent='העלאה'}};
+  B.querySelectorAll('[data-s]').forEach(r=>{const id=+r.dataset.s,s=songs.find(x=>x.id===id);
+    r.querySelector('.sP').onclick=()=>playSong({song_url:s.url,start_sec:+r.querySelector('.sS').value,clip_sec:+r.querySelector('.sC').value});
+    r.querySelector('.sU').onclick=()=>act('update_song',{id,title:r.querySelector('.sN').value,start_sec:+r.querySelector('.sS').value,clip_sec:+r.querySelector('.sC').value}).then(()=>toast('נשמר'));
+    r.querySelector('.sD').onclick=async()=>{if(await confirmBox('למחוק את השיר?')){await act('remove_song',{id});reopen()}}});
+  $('qAdd').onclick=async()=>{const o=[1,2,3,4].map(i=>$('qO'+i).value.trim()).filter(Boolean),q=$('qQ').value.trim(),c=+$('qC').value;
+    if(!q||o.length<2)return toast('צריך שאלה ולפחות 2 תשובות');if(c>o.length)return toast('התשובה הנכונה לא קיימת');await act('add_trivia',{question:q,options:o,correct:c});toast('נוספה');reopen()};
+  B.querySelectorAll('.qD').forEach(b=>b.onclick=async()=>{await act('remove_trivia',{id:+b.dataset.q});reopen()});
+  $('rS').onclick=async()=>{if(await confirmBox('לאפס את כל הניקוד?'))act('reset_scores')};
+  $('rA').onclick=async()=>{if(await confirmBox('למחוק את כל המשתתפים והניקוד?')){await act('reset_all');reopen()}};
+  $('lo').onclick=()=>{ls.del('hp_key');location.reload()};
+  if(!$('dlg').open)$('dlg').showModal();
+}
+const tRow=t=>`<div class="li" data-id="${esc(t.id)}"><input class="tN" value="${esc(t.name)}" placeholder="שם הקבוצה"><input class="tC" type="color" value="${esc(t.color)}"><button class="ghost tD">מחיקה</button></div>`;
+
+function nextStep(){if($('dlg').open||$('cfm').open)return;const B=ctlButtons();const g=B.find(b=>b[2]==='gold')||B[0];if(g)g[1]()}
+
+/* ============ BOOT ============ */
+async function hostLogin(k){
+  const info=await rpc('host_login',{p_key:k});
+  if(!info){KEY=null;ls.del('hp_key');$('ho').classList.add('hide');$('gate').classList.remove('hide');return false}
+  KEY=k;ls.set('hp_key',k);S.pid=info.party_id;S.info=info;$('gate').classList.add('hide');
+  sb.channel('p'+S.pid).on('postgres_changes',{event:'UPDATE',schema:'public',table:'parties',filter:'id=eq.'+S.pid},()=>refresh()).subscribe();
+  refresh(true);return true;
+}
+if(IS_ADMIN)initAdmin();
+else if(IS_HOST){
+  $('gateF').onsubmit=async e=>{e.preventDefault();try{if(!await hostLogin($('gateK').value.trim()))toast('קוד שגוי')}catch(e){}};
+  $('setBtn').onclick=openSettings;$('dlgX').onclick=()=>$('dlg').close();
+  $('sndBtn').onclick=()=>{ac();note(5);$('sndBtn').textContent='🔊 צלילים פעילים'};
+  document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();nextStep()}if(e.key==='h'||e.key==='H'||e.key==='י'){ctlHidden=!ctlHidden;renderCtl()}});
+  if(KEY)hostLogin(KEY).catch(()=>{});else $('gate').classList.remove('hide');
+  setInterval(pollTaps,700);
+}
+if(!IS_ADMIN){
+  setInterval(()=>refresh(),2000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
+  if(!IS_HOST)refresh(true);
+}
+
+/* ============ ADMIN ============ */
+function initAdmin(){
+  let AK=ls.get('hp_admin');
+  const el=$('ad');el.classList.remove('hide');
+  const gate=()=>{el.innerHTML=`<div class="gate"><h1 class="big" style="color:var(--gold)">ניהול מערכת</h1><p class="mut">קוד מנהל (8 ספרות)</p>
+    <form id="agf"><input id="agk" inputmode="numeric" style="text-align:center;font-size:26px"><button class="gold" style="width:100%;margin-top:12px">כניסה</button></form></div>`;
+    $('agf').onsubmit=e=>{e.preventDefault();AK=$('agk').value.trim();load()}};
+  const A=(a,p)=>rpc('admin_action',{p_key:AK,p_action:a,p:p||{}});
+  async function load(){
+    let d;try{d=await A('list')}catch(e){ls.del('hp_admin');AK=null;return gate()}
+    ls.set('hp_admin',AK);
+    const ps=d.parties||[],paid=ps.filter(x=>x.paid).length;
+    el.innerHTML=`<div class="adw"><div class="row" style="justify-content:space-between"><h1 class="big" style="color:var(--gold)">ניהול משחקים</h1><button class="ghost" id="alo">יציאה</button></div>
+    <p class="mut">${ps.length} משחקים · ${paid} שולמו · ${ps.filter(x=>x.usable).length} פעילים</p>
+    <section class="pcard"><h3>משחק חדש למשפחה</h3><div class="grid2"><label>שם המסיבה<input id="nT" placeholder="מסיבת חנוכה – משפחת כהן"></label><label>איש קשר וטלפון<input id="nC"></label>
+    <label>מחיר<input id="nP" placeholder="למשל 50 ש&quot;ח"></label><label>תוקף בימים (0 = ללא הגבלה)<input id="nD" type="number" value="14" min="0"></label>
+    <label class="row" style="gap:8px"><input id="nPd" type="checkbox" style="width:24px;min-height:24px"> שולם</label><label>הערות<input id="nN"></label></div>
+    <button class="gold" id="nGo" style="margin-top:10px">פתיחת משחק</button><div id="nRes"></div></section>
+    <section class="pcard" style="margin-top:16px"><h3>הגדרות קו הטלפון (משותף לכל המשחקים)</h3><div class="grid2"><label>מספר הקו בימות המשיח<input id="gP" value="${esc(d.settings?.phone_number)}" dir="ltr"></label><label>סיסמת ימות (רשות, api_add_0=token=…)<input id="gY" value="${esc(d.settings?.yemot_token)}" dir="ltr"></label></div>
+    <p class="mut">כתובת ה-API לשלוחה בימות: <code>${YEMOT_URL}</code></p><button class="gold" id="gS">שמירה</button></section>
+    <h3 style="margin:24px 0 10px">המשחקים</h3><div class="scroll"><table class="tbl"><thead><tr><th>משחק</th><th>קוד</th><th>מנחה</th><th>שחקנים</th><th>תשלום</th><th>תוקף</th><th>פעולות</th></tr></thead><tbody>
+    ${ps.map(x=>`<tr data-id="${x.id}"><td><b>${esc(x.title)}</b><div class="mut">${esc(x.contact)} ${esc(x.notes)}</div></td><td><b style="color:var(--gold)">${esc(x.code)}</b></td><td>${esc(x.host_key)}</td><td>${x.players}</td>
+    <td><button class="${x.paid?'gold':'ghost'} aPaid">${x.paid?'✓ שולם':'לא שולם'}</button><div class="mut">${esc(x.price)}</div></td>
+    <td>${x.usable?'🟢':'🔴'} ${x.expires_at?esc(new Date(x.expires_at).toLocaleDateString('he-IL')):'ללא הגבלה'}</td>
+    <td class="row"><button class="ghost aExt">+7 ימים</button><button class="ghost aAct">${x.active?'השהיה':'הפעלה'}</button><button class="ghost aCp">העתקת פרטים</button><button class="ghost aDel">ארכוב</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">עוד אין משחקים</td></tr>'}
+    </tbody></table></div></div>`;
+    $('alo').onclick=()=>{ls.del('hp_admin');location.reload()};
+    $('gS').onclick=()=>A('settings',{phone_number:$('gP').value.trim(),yemot_token:$('gY').value.trim()}).then(()=>toast('נשמר'));
+    $('nGo').onclick=async()=>{try{const r=await A('create',{title:$('nT').value.trim(),contact:$('nC').value.trim(),price:$('nP').value.trim(),days:+$('nD').value||0,paid:$('nPd').checked,notes:$('nN').value.trim()});
+      toast('המשחק נפתח: קוד '+r.code);await load()}catch(e){}};
+    el.querySelectorAll('tr[data-id]').forEach(tr=>{const id=+tr.dataset.id,x=ps.find(y=>y.id===id);
+      tr.querySelector('.aPaid').onclick=()=>A('update',{id,paid:!x.paid}).then(load);
+      tr.querySelector('.aExt').onclick=()=>A('update',{id,extend_days:7}).then(load);
+      tr.querySelector('.aAct').onclick=()=>A('update',{id,active:!x.active}).then(load);
+      tr.querySelector('.aDel').onclick=async()=>{if(await confirmBox('לארכב את "'+x.title+'"? המשחק ייסגר.'))A('archive',{id}).then(load)};
+      tr.querySelector('.aCp').onclick=()=>{const t=`${x.title}\nמסך המנחה: ${location.origin+location.pathname}#host\nקוד מנחה: ${x.host_key}\nקישור לשחקנים: ${joinUrl(x.code)}\nקוד משחק: ${x.code}${d.settings?.phone_number?`\nטלפון (טלפון כשר): ${d.settings.phone_number}`:''}`;
+        navigator.clipboard?.writeText(t).then(()=>toast('הפרטים הועתקו – אפשר לשלוח בוואטסאפ'),()=>toast('לא הצלחתי להעתיק'))};
+    });
+  }
+  AK?load():gate();
+}
+}
+</script>
+</body>
+</html>
