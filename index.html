@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--c
 button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button.gold{background:var(--gold);color:#241500;font-weight:800}button.ghost{background:transparent;border:1px solid #3a4d8f}
 button:disabled{opacity:.45;cursor:default}
-input,select{font:inherit;font-size:17px;color:var(--ink);background:#0d1b48;border:1px solid #3a4d8f;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:#0d1b48;border:1px solid #3a4d8f;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
 .hide{display:none!important}.mut{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#000c;padding:12px 20px;border-radius:14px;z-index:99;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -93,11 +93,24 @@ input,select{font:inherit;font-size:17px;color:var(--ink);background:#0d1b48;bor
 @media(max-width:800px){.lobby{grid-template-columns:1fr}.orch{grid-template-columns:repeat(2,1fr)}}
 </style>
 <main id="ho" class="hide">
-  <header class="hbar"><h1 id="hTitle">מסיבת חנוכה</h1><div class="row"><span id="hInfo" class="mut"></span><button class="ghost" id="sndBtn">🔊 הפעלת צלילים</button><button class="ghost" id="setBtn">⚙ הגדרות</button></div></header>
+  <header class="hbar"><h1 id="hTitle">מסיבת חנוכה</h1><div class="row"><span id="hInfo" class="mut"></span><button class="ghost" id="musBtn">🎵 נגן חסידי</button><button class="ghost" id="sndBtn">🔊 הפעלת צלילים</button><button class="ghost" id="setBtn">⚙ הגדרות</button></div></header>
   <section class="stage" id="stage"></section>
   <section class="score" id="score"></section>
   <nav class="ctl" id="ctl"></nav>
 </main>
+<style>
+.mus{position:fixed;inset-inline-start:16px;bottom:96px;z-index:40;background:#0d1b48f2;border:1px solid #3a4d8f;border-radius:18px;padding:12px;width:256px;box-shadow:0 12px 30px #0008}
+.mus .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mus .mh button{min-height:36px;padding:4px 10px}
+#ytBg,#ytBg iframe{width:230px;height:230px;border-radius:12px;display:block}
+.mt{font-size:14px;margin-top:8px;min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc{justify-content:center;margin-top:8px}.mc button{min-height:42px;padding:6px 12px;font-size:18px}
+.clipbox{position:fixed;inset-inline-end:16px;bottom:96px;z-index:41;background:#0d1b48f2;border:2px solid var(--gold);border-radius:18px;padding:10px;text-align:center}
+#ytClip,#ytClip iframe{width:240px;height:240px;border-radius:12px;display:block}
+</style>
+<aside id="mus" class="mus hide"><div class="mh"><b>🎵 נגן חסידי</b><button class="ghost" id="musX">✕</button></div><div id="ytBg"></div>
+<div class="mt" id="musT">עוד לא נבחר שיר</div><div class="row mc"><button id="mPrev" aria-label="הקודם">⏮</button><button id="mPlay" class="gold" aria-label="נגן">▶</button><button id="mNext" aria-label="הבא">⏭</button><button id="mShuf" aria-label="ערבוב">🔀</button></div>
+<p class="mut" id="musE" style="font-size:13px;margin:6px 0 0"></p></aside>
+<div id="clipBox" class="clipbox hide"><div id="ytClip"></div><div style="margin-top:6px">🎵 מתנגן מיוטיוב</div></div>
 
 <style>
 /* gate + settings */
@@ -260,7 +273,7 @@ const LEAD=[62,0,65,0,69,67,65,0, 70,0,69,0,67,65,62,0, 64,0,67,0,72,70,69,0, 69
 let playTimers=[];
 function playOrch(inst,tempo,secs,onHit){
   const c=ac();if(!c){toast('לחצו קודם על "הפעלת צלילים"');return}
-  playTimers.forEach(clearTimeout);playTimers=[];
+  playTimers.forEach(clearTimeout);playTimers=[];duck(true,secs+1);
   const bpm=[0,80,110,140][tempo||2],step=60/bpm/2,t0=c.currentTime+0.15,n=Math.floor(secs/step);
   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.connect(c.destination);
   for(let i=0;i<n;i++){const t=t0+i*step,s=i%64,bar=Math.floor(s/8),b=s%8,ch=CH[bar],hits=[];
@@ -271,10 +284,37 @@ function playOrch(inst,tempo,secs,onHit){
     if(hits.length&&onHit)playTimers.push(setTimeout(()=>onHit(hits),(t-c.currentTime)*1000));
   }
 }
-function playSong(d){const a=$('song');if(!d?.song_url)return;a.src=d.song_url;a.currentTime=0;
+/* ============ YOUTUBE ============ */
+const ytId=u=>{try{const x=new URL(String(u).trim()),h=x.hostname.replace(/^(www|m|music)\./,'');
+  if(h==='youtu.be')return x.pathname.slice(1).split('/')[0]||null;
+  if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/\/(embed|shorts|live)\/([\w-]{6,})/);if(m)return m[2]}}catch(e){}return null};
+const ytList=u=>{try{const x=new URL(String(u).trim());return /youtu/.test(x.hostname)?x.searchParams.get('list'):null}catch(e){return null}};
+const isYT=u=>!!(ytId(u)||ytList(u));
+let ytP=null;
+function loadYT(){if(ytP)return ytP;ytP=new Promise(res=>{if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(e){}res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)});return ytP}
+let bg=null,bgP=null,bgIdx=0,bgLoaded=false,ducked=false;
+const musicItems=()=>Array.isArray(S.party?.music)?S.party.music:[];
+function bgEnsure(){if(bgP)return bgP;bgP=loadYT().then(()=>new Promise(res=>{bg=new YT.Player('ytBg',{width:230,height:230,playerVars:{rel:0,playsinline:1},events:{
+  onReady:()=>res(bg),
+  onStateChange:e=>{$('mPlay').textContent=e.data===YT.PlayerState.PLAYING?'⏸':'▶';if(e.data===YT.PlayerState.PLAYING){$('musE').textContent='';try{const t=bg.getVideoData()?.title;if(t)$('musT').textContent=t}catch(_){}}
+    if(e.data===YT.PlayerState.ENDED&&!ytList(musicItems()[bgIdx]?.url))bgGo(1)},
+  onError:()=>{$('musE').textContent='השיר הזה חסום לניגון באתרים – מדלג';setTimeout(()=>bgGo(1),1500)}}})}));return bgP}
+async function bgLoad(i){const L=musicItems();if(!L.length){$('musE').textContent='אין שירים ברשימה. מוסיפים ב-⚙ הגדרות';return}
+  bgIdx=(i+L.length)%L.length;const it=L[bgIdx];await bgEnsure();bgLoaded=true;$('musT').textContent=it.title||'…';
+  const lst=ytList(it.url),id=ytId(it.url);
+  if(lst)bg.loadPlaylist({listType:'playlist',list:lst});else if(id)bg.loadVideoById(id);if(ducked)try{bg.setVolume(12)}catch(e){}}
+function bgGo(d){const it=musicItems()[bgIdx];if(bg&&it&&ytList(it.url)){try{d>0?bg.nextVideo():bg.previousVideo();return}catch(e){}}bgLoad(bgIdx+d)}
+function duck(on,secs){ducked=on;try{if(bg&&bg.setVolume)bg.setVolume(on?12:100)}catch(e){}clearTimeout(duck._t);if(on&&secs)duck._t=setTimeout(()=>duck(false),secs*1000)}
+let clip=null,clipT;
+async function playYTClip(d){const id=ytId(d.song_url);if(!id)return toast('קישור יוטיוב לא תקין');await loadYT();$('clipBox').classList.remove('hide');
+  const start=+d.start_sec||0,len=+d.clip_sec||15;duck(true,len+2);
+  if(clip&&clip.loadVideoById)clip.loadVideoById({videoId:id,startSeconds:start,endSeconds:start+len});
+  else clip=new YT.Player('ytClip',{width:240,height:240,videoId:id,playerVars:{start,end:start+len,autoplay:1,playsinline:1,rel:0},events:{onReady:e=>e.target.playVideo(),onError:()=>toast('הסרטון חסום לניגון באתרים – בחרו גרסה אחרת שלו')}});
+  clearTimeout(clipT);clipT=setTimeout(()=>{try{clip.pauseVideo()}catch(e){}},len*1000+1500)}
+function playSong(d){if(d?.song_url&&isYT(d.song_url))return playYTClip(d);const a=$('song');if(!d?.song_url)return;a.src=d.song_url;a.currentTime=0;duck(true,(+d.clip_sec||15)+2);
   const go=()=>{a.currentTime=d.start_sec||0;a.play().catch(()=>toast('לחצו "נגן שוב"'));clearTimeout(a._t);a._t=setTimeout(()=>a.pause(),(d.clip_sec||15)*1000)};
   if(a.readyState>=1)go();else a.onloadedmetadata=()=>{a.onloadedmetadata=null;go()}}
-function stopAudio(){playTimers.forEach(clearTimeout);playTimers=[];const a=$('song');a.pause();clearTimeout(a._t)}
+function stopAudio(){playTimers.forEach(clearTimeout);playTimers=[];const a=$('song');a.pause();clearTimeout(a._t);clearTimeout(clipT);try{clip&&clip.pauseVideo&&clip.pauseVideo()}catch(e){}$('clipBox').classList.add('hide');if(ducked)duck(false)}
 
 /* ============ HOST ============ */
 let KEY=ls.get('hp_key'),seenRound=null,seenPlay=null,spinning=false,lastTap=0,lit=new Set(),tapCount=0,ctlHidden=false,celebrated=false;
@@ -407,8 +447,10 @@ async function openSettings(){
   <section><h3>קבוצות</h3><div id="tList">${S.teams.map(t=>tRow(t)).join('')}</div><div class="row"><button class="ghost" id="tAdd">+ קבוצה</button><button class="gold" id="tSave">שמירת קבוצות</button></div></section>
   <section><h3>משתתפים (${S.players.length})</h3>${S.players.map(x=>`<div class="li" data-p="${x.id}"><input value="${esc(x.name)}" class="pN"><select class="pT">${S.teams.map(t=>`<option value="${t.id}" ${t.id===x.team_id?'selected':''}>${esc(t.name)}</option>`).join('')}</select><span class="mut" style="flex:0 0 auto">${x.kind==='phone'?'📞':'📱'} ${x.active?'':'(מנותק)'}</span><button class="ghost pS">שמירה</button><button class="ghost pD">הסרה</button></div>`).join('')||'<p class="mut">עוד אין משתתפים</p>'}</section>
   <section><h3>שירים לסיבוב "ה – הקשיבו ונחשו"</h3><p class="mut">העלו קבצי שמע (mp3) של שירים שהמשפחה אוהבת. במשחק יתנגן קטע, וכולם ינחשו את שם השיר.</p>
-  <div class="grid2"><input id="uT" placeholder="שם השיר"><input id="uF" type="file" accept="audio/*"><label>מתחיל בשנייה<input id="uS" type="number" value="0" min="0"></label><label>אורך הקטע (שניות)<input id="uC" type="number" value="15" min="3"></label></div><button class="gold" id="uGo" style="margin-top:8px">העלאה</button>
+  <div class="grid2"><input id="uT" placeholder="שם השיר"><input id="uY" placeholder="קישור יוטיוב" dir="ltr"><input id="uF" type="file" accept="audio/*" title="או קובץ שמע"><label>מתחיל בשנייה<input id="uS" type="number" value="0" min="0"></label><label>אורך הקטע (שניות)<input id="uC" type="number" value="15" min="3"></label></div><button class="gold" id="uGo" style="margin-top:8px">העלאה</button>
   ${songs.map(s=>`<div class="li" data-s="${s.id}"><input class="sN" value="${esc(s.title)}"><input class="sS" type="number" value="${s.start_sec}" title="התחלה"><input class="sC" type="number" value="${s.clip_sec}" title="אורך"><button class="ghost sP">▶</button><button class="ghost sU">שמירה</button><button class="ghost sD">מחיקה</button></div>`).join('')}</section>
+  <section><h3>🎵 נגן חסידי – מוזיקת רקע מיוטיוב</h3><p class="mut">הדביקו קישורים לשירים או לפלייליסטים ביוטיוב, אחד בכל שורה. אפשר לכתוב שם לפני הקישור: <span dir="ltr">שם השיר | https://youtu.be/…</span>. המוזיקה מתנגנת במסך הראשי, ונחלשת לבד בזמן סבבים עם צלילים. אם הדפדפן הזה מחובר ל-YouTube Premium, לרוב לא יהיו פרסומות.</p>
+  <textarea id="mList" rows="6" dir="ltr" style="text-align:left">${esc(musicItems().map(m=>(m.title?m.title+' | ':'')+m.url).join('\n'))}</textarea><button class="gold" id="mSave" style="margin-top:8px">שמירת הרשימה</button></section>
   <section><h3>שאלות טריוויה (${trivia.length})</h3><div class="grid2"><input id="qQ" placeholder="השאלה"><input id="qO1" placeholder="תשובה 1"><input id="qO2" placeholder="תשובה 2"><input id="qO3" placeholder="תשובה 3 (רשות)"><input id="qO4" placeholder="תשובה 4 (רשות)"><label>התשובה הנכונה<select id="qC"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div><button class="gold" id="qAdd" style="margin-top:8px">הוספת שאלה</button>
   <details style="margin-top:10px"><summary>כל השאלות</summary>${(trivia||[]).map(q=>`<div class="li"><span>${q.custom?'⭐ ':''}${esc(q.question)} <span class="mut">(${esc(q.options[q.correct-1])})</span></span><button class="ghost qD" data-q="${q.id}">מחיקה</button></div>`).join('')}</details></section>
   <section><h3>איפוס</h3><div class="row"><button class="ghost" id="rS">איפוס ניקוד (משאיר משתתפים)</button><button class="ghost" id="rA" style="color:var(--bad)">איפוס מלא (מוחק משתתפים)</button><button class="ghost" id="lo">יציאה ממסך המנחה</button></div></section>`;
@@ -421,7 +463,13 @@ async function openSettings(){
   B.querySelectorAll('[data-p]').forEach(r=>{const id=r.dataset.p;
     r.querySelector('.pS').onclick=async()=>{await act('rename_player',{player_id:id,name:r.querySelector('.pN').value});await act('move_player',{player_id:id,team_id:+r.querySelector('.pT').value});toast('נשמר')};
     r.querySelector('.pD').onclick=async()=>{if(await confirmBox('להסיר את המשתתף?')){await act('remove_player',{player_id:id});reopen()}}});
-  $('uGo').onclick=async()=>{const f=$('uF').files[0],t=$('uT').value.trim();if(!f||!t)return toast('צריך שם שיר וקובץ');
+  $('mSave').onclick=async()=>{const lines=$('mList').value.split('\n').map(s=>s.trim()).filter(Boolean);let bad=0;
+    const list=lines.map(l=>{const i=l.lastIndexOf('|'),url=(i>=0?l.slice(i+1):l).trim(),title=i>=0?l.slice(0,i).trim():'';if(!isYT(url)){bad++;return null}return {title,url}}).filter(Boolean);
+    try{await rpc('host_music',{p_key:KEY,p_music:list});toast(`נשמרו ${list.length} שירים`+(bad?` · ${bad} שורות לא זוהו כקישור יוטיוב`:''));refresh(true)}catch(e){}};
+  $('uGo').onclick=async()=>{const f=$('uF').files[0],t=$('uT').value.trim(),y=$('uY').value.trim();
+    if(y){if(!t)return toast('צריך שם שיר');if(!ytId(y))return toast('צריך קישור לסרטון יוטיוב אחד (לא פלייליסט)');
+      await act('add_song',{title:t,url:y,start_sec:+$('uS').value||0,clip_sec:+$('uC').value||15});toast('השיר נוסף');return reopen()}
+    if(!f||!t)return toast('צריך שם שיר, וקישור יוטיוב או קובץ');
     $('uGo').disabled=true;$('uGo').textContent='מעלה…';const fd=new FormData();fd.append('key',KEY);fd.append('title',t);fd.append('start_sec',$('uS').value);fd.append('clip_sec',$('uC').value);fd.append('file',f);
     try{const res=await fetch(SB_URL+'/functions/v1/upload-song',{method:'POST',body:fd,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});const j=await res.json();if(j.error)throw new Error(j.error);toast('השיר הועלה');reopen()}catch(e){toast('ההעלאה נכשלה: '+e.message);$('uGo').disabled=false;$('uGo').textContent='העלאה'}};
   B.querySelectorAll('[data-s]').forEach(r=>{const id=+r.dataset.s,s=songs.find(x=>x.id===id);
@@ -452,6 +500,10 @@ if(IS_ADMIN)initAdmin();
 else if(IS_HOST){
   $('gateF').onsubmit=async e=>{e.preventDefault();try{if(!await hostLogin($('gateK').value.trim()))toast('קוד שגוי')}catch(e){}};
   $('setBtn').onclick=openSettings;$('dlgX').onclick=()=>$('dlg').close();
+  $('musBtn').onclick=()=>{$('mus').classList.toggle('hide');ac();bgEnsure().catch(()=>{$('musE').textContent='יוטיוב לא נטען'})};$('musX').onclick=()=>$('mus').classList.add('hide');
+  $('mPlay').onclick=async()=>{await bgEnsure();if(!bgLoaded)return bgLoad(bgIdx);const s=bg.getPlayerState();s===YT.PlayerState.PLAYING?bg.pauseVideo():bg.playVideo()};
+  $('mNext').onclick=()=>bgGo(1);$('mPrev').onclick=()=>bgGo(-1);
+  $('mShuf').onclick=()=>{const L=musicItems();if(!L.length)return;const it=L[bgIdx];if(bg&&it&&ytList(it.url)){try{bg.setShuffle(true);bg.nextVideo();return}catch(e){}}bgLoad(Math.floor(Math.random()*L.length))};
   $('sndBtn').onclick=()=>{ac();note(5);$('sndBtn').textContent='🔊 צלילים פעילים'};
   document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();nextStep()}if(e.key==='h'||e.key==='H'||e.key==='י'){ctlHidden=!ctlHidden;renderCtl()}});
   if(KEY)hostLogin(KEY).catch(()=>{});else $('gate').classList.remove('hide');
